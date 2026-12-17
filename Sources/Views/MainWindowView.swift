@@ -82,12 +82,12 @@ struct MainWindowView: View {
         .safeAreaInset(edge: .bottom) {
             HStack(spacing: 8) {
                 Circle()
-                    .fill(TaproomTheme.statusCurrent)
+                    .fill(appState.isDemoMode ? TaproomTheme.statusOutdated : TaproomTheme.statusCurrent)
                     .frame(width: 7, height: 7)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(appState.prefixPath)
+                    Text(appState.isDemoMode ? "Demo Mode" : appState.prefixPath)
                         .font(TaproomTheme.mono(11, weight: .medium))
-                    Text("Homebrew \(appState.brewVersion) · \(AppDistribution.hostArchitecture)")
+                    Text(appState.isDemoMode ? "Offline sample data" : "Homebrew \(appState.brewVersion) · \(AppDistribution.hostArchitecture)")
                         .font(TaproomTheme.mono(10))
                         .foregroundStyle(.secondary)
                 }
@@ -123,6 +123,27 @@ struct MainWindowView: View {
     @ViewBuilder
     private var detailContent: some View {
         VStack(spacing: 0) {
+            if appState.isDemoMode {
+                HStack(spacing: 10) {
+                    Image(systemName: "sparkles")
+                        .foregroundStyle(TaproomTheme.statusOutdated)
+                    Text("Demo Mode — Exploring with sample Homebrew data. All actions run safely offline.")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+                    Spacer()
+                    SettingsLink {
+                        Text("Settings")
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(TaproomTheme.statusOutdated.opacity(0.12))
+                Divider()
+            }
+
             if let error = appState.lastError {
                 HStack(spacing: 10) {
                     Image(systemName: "exclamationmark.triangle.fill")

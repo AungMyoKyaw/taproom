@@ -7,7 +7,7 @@
 ## App Information
 
 - **App Name**: Taproom — Homebrew Cockpit
-- **Subtitle** *(≤30 chars)*: Native macOS Homebrew Manager
+- **Subtitle** *(≤30 chars)*: Packages, Casks & Services
 - **Bundle ID**: `dev.taproom.app`
 - **SKU**: `taproom-macos-01`
 - **Primary Category**: Developer Tools
@@ -27,13 +27,13 @@
 ## Promotional Text *(≤170 chars)*
 
 ```text
-Manage Homebrew formulae, casks, services, taps, and Brewfiles in a native macOS Tahoe Liquid Glass cockpit—with instant FTS5 search, Rosetta audit, and one-click app adoption.
+Manage Homebrew formulae, casks, services, taps, and Brewfiles in a native Liquid Glass cockpit—with instant FTS5 search, Rosetta audit, and offline Demo Mode.
 ```
 
 ## Keywords *(≤100 chars, comma-separated)*
 
 ```text
-homebrew,brew,package manager,cask,developer tools,macos,terminal,services,brewfile,rosetta
+homebrew,brew,package manager,cask,developer tools,terminal,services,brewfile,rosetta,cli
 ```
 
 ## What's New in 0.2.0 *(≤4,000 chars)*
@@ -64,7 +64,18 @@ Built for engineers and power users who want zero-latency package inspection, de
 ## App Review Notes *(if submitted)*
 
 ```text
-Taproom is a local macOS GUI for Homebrew. No account or login is required. All data stays on-device; network requests only fetch public Homebrew catalog metadata from formulae.brew.sh and run user-initiated brew commands.
+Taproom includes a built-in, fully offline Demo Mode so all features can be reviewed without installing Homebrew. No account or login is required.
+
+How to review in Demo Mode:
+1. Launch Taproom — the Mac App Store build starts automatically in Demo Mode (indicated by the amber "Demo Mode" banner at the top and sidebar footer).
+2. Browse Installed packages (17 sample formulae & casks), click any row to inspect dependencies, reverse dependencies, caveats, and disk sizes (⌘I).
+3. Open Outdated (⌘U) to upgrade individual packages or all outdated items with live streaming logs (⌘L).
+4. Open Discover to search the pre-seeded offline SQLite FTS5 catalog and install sample packages.
+5. Open Adopt Apps to inspect ARM64, Universal, and Rosetta (x86_64) apps and simulate adopting unmanaged apps.
+6. Open Services to start/stop/restart sample background services, Taps to add/remove taps, Maintenance to run brew doctor / brew missing / cleanup / autoremove and inspect Operation History, and Brewfile to preview, copy, import, or export a Brewfile.
+7. Press ⌘K to open the Command Palette. Demo Mode can also be toggled anytime in Settings → Mode.
+
+A sample Brewfile is also included in the repository at Resources/Sample.Brewfile.
 ```
 
 ## Screenshots (`2880x1800` Retina 16:10)

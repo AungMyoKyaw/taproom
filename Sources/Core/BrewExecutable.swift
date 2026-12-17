@@ -65,6 +65,20 @@ struct BrewEnvironmentOverrides: Sendable {
 }
 
 final class LiveBrewRunner: BrewExecutable, @unchecked Sendable {
+    static func isBrewAvailable(customPath: String = "") -> Bool {
+        #if MAC_APP_STORE
+        return false
+        #else
+        let trimmed = customPath.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmed.isEmpty {
+            return FileManager.default.isExecutableFile(atPath: trimmed)
+        }
+        return ["/opt/homebrew/bin/brew", "/usr/local/bin/brew"].contains {
+            FileManager.default.isExecutableFile(atPath: $0)
+        }
+        #endif
+    }
+
     private let defaultBrewPath: String
     private let askpassPath: String?
     private let envLock = NSLock()

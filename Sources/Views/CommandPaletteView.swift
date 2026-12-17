@@ -185,6 +185,12 @@ struct CommandPaletteView: View {
                 subtitle: "View · Show or hide right detail pane",
                 shortcut: "⌘I"
             ) { appState.inspectorPresented.toggle() },
+            PaletteCommand(
+                id: "action.demoMode",
+                title: appState.isDemoMode ? "Switch to Live Homebrew" : "Switch to Demo Mode",
+                subtitle: appState.isDemoMode ? "Mode · Connect to local brew binary" : "Mode · Use offline sample data",
+                shortcut: nil
+            ) { appState.setDemoMode(!appState.isDemoMode) },
         ]
 
         for section in SidebarSection.allCases {

@@ -77,6 +77,7 @@ final class AppState {
     private(set) var isScanningApps: Bool = false
     private(set) var lastCheckedAt: Date?
     private(set) var lastError: String?
+    private(set) var isDemoMode: Bool = false
 
     // Settings (persisted in UserDefaults)
     private enum DefaultsKey {
@@ -85,6 +86,7 @@ final class AppState {
         static let includeGreedyCasks = "taproom.includeGreedyCasks"
         static let customBrewPath = "taproom.customBrewPath"
         static let httpProxy = "taproom.httpProxy"
+        static let demoMode = "taproom.demoMode"
     }
 
     var checkIntervalHours: Int = 6 {
@@ -118,6 +120,9 @@ final class AppState {
     let runner: BrewExecutable
     let queue: MutationQueue
     let catalog: CatalogStore?
+    private let liveRunner: BrewExecutable
+    private let demoRunner: DemoBrewRunner
+    private let switchableRunner: SwitchableBrewRunner
     private let historyStore: OperationHistoryStore
     private let userDefaults: UserDefaults
 
@@ -126,15 +131,37 @@ final class AppState {
     private var backgroundTimerTask: Task<Void, Never>?
 
     init(
-        runner: BrewExecutable = LiveBrewRunner(),
+        runner: BrewExecutable? = nil,
         userDefaults: UserDefaults = .standard,
-        catalog: CatalogStore? = nil
+        catalog: CatalogStore? = nil,
+        initialDemoMode: Bool? = nil
     ) {
-        self.runner = runner
+        let savedBrewPath = userDefaults.string(forKey: DefaultsKey.customBrewPath) ?? ""
+        let resolvedLive = runner ?? LiveBrewRunner()
+        let demo = DemoBrewRunner()
+        let resolvedDemo: Bool
+        if let initialDemoMode {
+            resolvedDemo = initialDemoMode
+        } else if runner != nil {
+            resolvedDemo = false
+        } else if userDefaults.object(forKey: DefaultsKey.demoMode) != nil {
+            resolvedDemo = userDefaults.bool(forKey: DefaultsKey.demoMode)
+        } else {
+            resolvedDemo = !LiveBrewRunner.isBrewAvailable(customPath: savedBrewPath)
+        }
+
+        let switchable = SwitchableBrewRunner(resolvedDemo ? demo : resolvedLive)
+        self.liveRunner = resolvedLive
+        self.demoRunner = demo
+        self.switchableRunner = switchable
+        self.runner = switchable
+        self.isDemoMode = resolvedDemo
         self.userDefaults = userDefaults
         self.historyStore = OperationHistoryStore(userDefaults: userDefaults)
-        self.operationHistory = historyStore.records
-        self.queue = MutationQueue(runner: runner)
+        self.operationHistory = (resolvedDemo && historyStore.records.isEmpty)
+            ? DemoData.sampleOperationHistory
+            : historyStore.records
+        self.queue = MutationQueue(runner: switchable)
         self.catalog = catalog ?? (try? CatalogStore(inMemory: false))
 
         if userDefaults.object(forKey: DefaultsKey.checkIntervalHours) != nil {
@@ -146,7 +173,7 @@ final class AppState {
         if userDefaults.object(forKey: DefaultsKey.includeGreedyCasks) != nil {
             self.includeGreedyCasks = userDefaults.bool(forKey: DefaultsKey.includeGreedyCasks)
         }
-        if let savedBrewPath = userDefaults.string(forKey: DefaultsKey.customBrewPath) {
+        if !savedBrewPath.isEmpty {
             self.customBrewPath = savedBrewPath
         }
         if let savedProxy = userDefaults.string(forKey: DefaultsKey.httpProxy) {
@@ -222,8 +249,43 @@ final class AppState {
         lastError = nil
     }
 
+    func setDemoMode(_ enabled: Bool) {
+        guard isDemoMode != enabled else { return }
+        isDemoMode = enabled
+        userDefaults.set(enabled, forKey: DefaultsKey.demoMode)
+        switchableRunner.active = enabled ? demoRunner : liveRunner
+        lastError = nil
+        selectedPackageID = nil
+        if enabled {
+            if operationHistory.isEmpty {
+                operationHistory = DemoData.sampleOperationHistory
+            }
+            discoveredApps = demoRunner.discoveredApps()
+        } else {
+            discoveredApps = []
+        }
+        Task {
+            if enabled {
+                await seedDemoCatalogIfNeeded()
+            }
+            await refreshAll()
+        }
+    }
+
+    func seedDemoCatalogIfNeeded() async {
+        guard isDemoMode, let catalog else { return }
+        if ((try? catalog.count()) ?? 0) == 0 {
+            try? catalog.replaceAll(DemoData.catalogEntries)
+            self.catalogCount = (try? catalog.count()) ?? DemoData.catalogEntries.count
+        }
+    }
+
     func scanLocalApplications(directories: [URL] = AppScanner.defaultDirectories()) async {
         guard !isScanningApps else { return }
+        if isDemoMode {
+            self.discoveredApps = demoRunner.discoveredApps()
+            return
+        }
         isScanningApps = true
         let installedCasks = Set(installedPackages.filter { $0.kind == .cask }.map(\.name))
         let lookup = (try? catalog?.caskTokenLookup()) ?? [:]
@@ -258,8 +320,12 @@ final class AppState {
 
     func startInitialLoad() {
         Task {
+            if isDemoMode {
+                await seedDemoCatalogIfNeeded()
+                self.discoveredApps = demoRunner.discoveredApps()
+            }
             await refreshAll()
-            if catalogCount == 0 {
+            if !isDemoMode && catalogCount == 0 {
                 await syncCatalog()
             }
         }
@@ -288,12 +354,23 @@ final class AppState {
             var failures: [String] = []
 
             if info.exitCode == 0 {
-                let parsed = try BrewOutputParser.parseInstalledInfo(info.stdout)
-                self.installedPackages = parsed
-                if selectedPackageID == nil {
+                var parsed = try BrewOutputParser.parseInstalledInfo(info.stdout)
+                if isDemoMode {
+                    let sizes = demoRunner.diskSizesByID
+                    for idx in parsed.indices {
+                        if let match = sizes[parsed[idx].id] {
+                            parsed[idx].installedPath = match.path
+                            parsed[idx].diskSizeBytes = match.size
+                        }
+                    }
+                    self.installedPackages = parsed
+                } else {
+                    self.installedPackages = parsed
+                    scheduleDiskSizeComputation(for: parsed)
+                }
+                if selectedPackageID == nil || !parsed.contains(where: { $0.id == selectedPackageID }) {
                     selectedPackageID = parsed.first?.id
                 }
-                scheduleDiskSizeComputation(for: parsed)
             } else {
                 failures.append(Self.formatCommandFailure("brew info", output: info))
             }
@@ -362,6 +439,12 @@ final class AppState {
     func syncCatalog() async {
         guard let catalog, !isSyncingCatalog else { return }
         isSyncingCatalog = true
+        if isDemoMode {
+            try? catalog.replaceAll(DemoData.catalogEntries)
+            self.catalogCount = (try? catalog.count()) ?? DemoData.catalogEntries.count
+            isSyncingCatalog = false
+            return
+        }
         do {
             let count = try await catalog.syncCatalog()
             self.catalogCount = count
@@ -503,7 +586,10 @@ final class AppState {
     }
 
     private func computeCacheSize() async -> Int64 {
-        await Task.detached(priority: .utility) {
+        if isDemoMode {
+            return demoRunner.cacheSizeBytes
+        }
+        return await Task.detached(priority: .utility) {
             guard let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else {
                 return 0
             }

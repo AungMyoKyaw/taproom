@@ -31,7 +31,7 @@ struct BrewfileView: View {
                 }
                 .buttonStyle(.bordered)
 
-                Button("Export to ~/Brewfile") {
+                Button("Export Brewfile…") {
                     exportHomeBrewfile(content)
                 }
                 .buttonStyle(TaproomPrimaryButtonStyle())
@@ -52,12 +52,16 @@ struct BrewfileView: View {
     }
 
     private func exportHomeBrewfile(_ content: String) {
-        let dest = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Brewfile")
-        do {
-            try content.write(to: dest, atomically: true, encoding: .utf8)
-            statusMessage = "Saved \(dest.path)"
-        } catch {
-            statusMessage = "Export failed: \(error.localizedDescription)"
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = "Brewfile"
+        panel.canCreateDirectories = true
+        if panel.runModal() == .OK, let dest = panel.url {
+            do {
+                try content.write(to: dest, atomically: true, encoding: .utf8)
+                statusMessage = "Saved \(dest.lastPathComponent)"
+            } catch {
+                statusMessage = "Export failed: \(error.localizedDescription)"
+            }
         }
     }
 

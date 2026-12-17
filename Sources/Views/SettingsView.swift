@@ -7,6 +7,22 @@ struct SettingsView: View {
         @Bindable var state = appState
 
         Form {
+            Section {
+                Toggle(
+                    "Demo Mode (offline sample data)",
+                    isOn: Binding(
+                        get: { appState.isDemoMode },
+                        set: { appState.setDemoMode($0) }
+                    )
+                )
+            } header: {
+                Text("Mode")
+            } footer: {
+                Text("Explore all features using realistic sample formulae, casks, services, taps, and Brewfile data without requiring Homebrew.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
             Section("Updates & Refresh") {
                 Picker("Background Check Interval", selection: $state.checkIntervalHours) {
                     Text("Every 1 hour").tag(1)
