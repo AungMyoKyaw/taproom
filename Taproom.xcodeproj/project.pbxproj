@@ -1,0 +1,671 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0BE69C53365856CD29D02032 /* LiveLogTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 589715F3919C1ABE3AB2DC5A /* LiveLogTextView.swift */; };
+		0F102EB546A51C48461977DD /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3371ADAA6DEC45D82AC8CCEE /* AppState.swift */; };
+		1359EDD202C11B8D7098626D /* OutdatedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C9D55ACEAB2EB391A6F1E29 /* OutdatedView.swift */; };
+		1A027D5DC3872EFFA7C83150 /* OperationHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1E1DCC529A904B055E11A8F /* OperationHistoryStore.swift */; };
+		20B521F2DF6D871ED31B8823 /* DemoMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D06AB69844B03D583A14D01 /* DemoMode.swift */; };
+		2B951E9D582DCC15A2ED9DB6 /* MenuBarPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6E28D3CE9EE93D51B1E642B /* MenuBarPopoverView.swift */; };
+		2CEB8A604D5A89633627BA87 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 04CD649C81665EDA8AA6F1B6 /* GRDB */; };
+		3EA9B106503FDE9A9DE4AC73 /* TapsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8308FC5F400E15AF22121C95 /* TapsView.swift */; };
+		409A6E07934D98893AD77779 /* BrewExecutable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AC0578755FCBD4FFB5497C5 /* BrewExecutable.swift */; };
+		4F7C583F2AF6D0880D093164 /* AskpassHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F91093FDB82393DD74DE05B /* AskpassHelper.swift */; };
+		53C9E2449AC0103CDF66090A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57A64B3BE4F70DEC0C4E1A89 /* Theme.swift */; };
+		5922967C79710E0349262914 /* OperationHistoryStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A979B6DFFCE7FB009A693725 /* OperationHistoryStoreTests.swift */; };
+		5979C548DE771A83AF4AE510 /* MaintenanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89AD37A32AA49BD32C6090E5 /* MaintenanceView.swift */; };
+		5A2E5AD87DA7136AE61EAF32 /* MutationQueueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8664CE96D60A839B612347A5 /* MutationQueueTests.swift */; };
+		5AAEF8581D859D36AA834C07 /* BrewOutputParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E27BB52E5A67F745ED56F4A9 /* BrewOutputParserTests.swift */; };
+		5B94018458DF8F7E07DB6270 /* CommandPaletteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0B183EA9E5C6F583C1E7E4 /* CommandPaletteView.swift */; };
+		642E950200ED2FCC42381C00 /* AdoptAppsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2AABF69318F09C098D98B66 /* AdoptAppsView.swift */; };
+		64BD3C91B48A0B78F9003ED0 /* TaproomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B7D31A06CD44AEE9C5F2F3F /* TaproomApp.swift */; };
+		6A54BBDC90D1FCFEA1D202C8 /* BrewfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 807E46FD9D338704BB7C67BB /* BrewfileView.swift */; };
+		6C65A5B447A84D59C1AE8B6D /* AppStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17D2A68FA89CC9C581609DB2 /* AppStateTests.swift */; };
+		736D30638071C00588ADEB2F /* MutationJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = F03EAC6303B67676465A35C9 /* MutationJob.swift */; };
+		786AA5BD6254FC0D722A6654 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09CE370481FDF0E7D8A2BBE7 /* SettingsView.swift */; };
+		7977D9230B196DC303B52268 /* MutationQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13C7A74E448A3E9C4D65012A /* MutationQueue.swift */; };
+		7B960112D3D58995E83BD434 /* CatalogStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79D8FF3538443E35E73DFF5 /* CatalogStoreTests.swift */; };
+		7DC149915BAB8A934908EF71 /* BrewPackage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76CD11921BD3E52941EBB5BB /* BrewPackage.swift */; };
+		8340A1E36AE4046727129142 /* AppDistribution.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B438E9E08B82E991F090AEA /* AppDistribution.swift */; };
+		865302D26F664D4719E85998 /* AppDistributionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEB5F4FB6BB1652C9C4DECE4 /* AppDistributionTests.swift */; };
+		9437239A5DB83DC0935F3A45 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = AB9D28254DC757CD2D9AA55E /* GRDB */; };
+		9D30D44B464E3B82F51ABBC2 /* BrewService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48958969B6C6CD174ED019C5 /* BrewService.swift */; };
+		A0C061C1229DBE2C0D60AF7C /* AppScannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25B757ED6E3E6C71CF817F72 /* AppScannerTests.swift */; };
+		A694E25353C43478E9CE79CC /* DemoModeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6744E6064B1F57B73835E40 /* DemoModeTests.swift */; };
+		AC4495FA6C1362FCC42D37A6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 561B6BC6EA0BF4D43128BF34 /* Assets.xcassets */; };
+		AEDBA45CF5B22F310E6B9C76 /* InstalledPackagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65EB931C32FD9CB69F747503 /* InstalledPackagesView.swift */; };
+		C556F31C06E802B39E1EE98E /* AppScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4929E62DCB5C5905D36E25D /* AppScanner.swift */; };
+		CE9E9CFEC8888D2B095544DA /* PackageInspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E2375CFEEE2E9B9B16D9142 /* PackageInspectorView.swift */; };
+		D4FB7765FA0C71DD7E216006 /* CatalogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6B6CF96AC23A418D5AA3FF9 /* CatalogStore.swift */; };
+		E0DCABE41F7A9167F5D62F81 /* BrewOutputParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2F4F498119E36052E9CC33 /* BrewOutputParser.swift */; };
+		EBD7EE450E37236DF388B173 /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF95B436112058FD6A93FB3 /* DiscoverView.swift */; };
+		EE27F499030978F31E2814F3 /* MainWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DB0D13EB34848DD1EC59206 /* MainWindowView.swift */; };
+		F9632C5E1CE080AE03CBC1D3 /* BrewTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3871F7A02C51809240B39677 /* BrewTap.swift */; };
+		FB48039283B040467F5546FA /* AskpassHelperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FE1C41B9A48776D1F0850E2 /* AskpassHelperTests.swift */; };
+		FF826EE751D6B5E71B448A90 /* ServicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7FE5391C28C8906AF1064C /* ServicesView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E7B1D7E44CE0E75AB054188A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1C070E1419E3D31CB52B2541 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 32E3A888D650E34760E16FCC;
+			remoteInfo = Taproom;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		09CE370481FDF0E7D8A2BBE7 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		0E2375CFEEE2E9B9B16D9142 /* PackageInspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageInspectorView.swift; sourceTree = "<group>"; };
+		13C7A74E448A3E9C4D65012A /* MutationQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MutationQueue.swift; sourceTree = "<group>"; };
+		17D2A68FA89CC9C581609DB2 /* AppStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStateTests.swift; sourceTree = "<group>"; };
+		1F0B183EA9E5C6F583C1E7E4 /* CommandPaletteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandPaletteView.swift; sourceTree = "<group>"; };
+		25B757ED6E3E6C71CF817F72 /* AppScannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppScannerTests.swift; sourceTree = "<group>"; };
+		2C9D55ACEAB2EB391A6F1E29 /* OutdatedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutdatedView.swift; sourceTree = "<group>"; };
+		2FE1C41B9A48776D1F0850E2 /* AskpassHelperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskpassHelperTests.swift; sourceTree = "<group>"; };
+		3371ADAA6DEC45D82AC8CCEE /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		3871F7A02C51809240B39677 /* BrewTap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewTap.swift; sourceTree = "<group>"; };
+		48958969B6C6CD174ED019C5 /* BrewService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewService.swift; sourceTree = "<group>"; };
+		4AC0578755FCBD4FFB5497C5 /* BrewExecutable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewExecutable.swift; sourceTree = "<group>"; };
+		4F91093FDB82393DD74DE05B /* AskpassHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskpassHelper.swift; sourceTree = "<group>"; };
+		561B6BC6EA0BF4D43128BF34 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		57A64B3BE4F70DEC0C4E1A89 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		589715F3919C1ABE3AB2DC5A /* LiveLogTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveLogTextView.swift; sourceTree = "<group>"; };
+		5B7D31A06CD44AEE9C5F2F3F /* TaproomApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaproomApp.swift; sourceTree = "<group>"; };
+		65EB931C32FD9CB69F747503 /* InstalledPackagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstalledPackagesView.swift; sourceTree = "<group>"; };
+		6DB0D13EB34848DD1EC59206 /* MainWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowView.swift; sourceTree = "<group>"; };
+		76CD11921BD3E52941EBB5BB /* BrewPackage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewPackage.swift; sourceTree = "<group>"; };
+		7B438E9E08B82E991F090AEA /* AppDistribution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDistribution.swift; sourceTree = "<group>"; };
+		7FD0FD30491DC7C0BD7E3436 /* TaproomTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TaproomTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		807E46FD9D338704BB7C67BB /* BrewfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewfileView.swift; sourceTree = "<group>"; };
+		8308FC5F400E15AF22121C95 /* TapsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapsView.swift; sourceTree = "<group>"; };
+		8664CE96D60A839B612347A5 /* MutationQueueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MutationQueueTests.swift; sourceTree = "<group>"; };
+		89AD37A32AA49BD32C6090E5 /* MaintenanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaintenanceView.swift; sourceTree = "<group>"; };
+		9D06AB69844B03D583A14D01 /* DemoMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoMode.swift; sourceTree = "<group>"; };
+		A2AABF69318F09C098D98B66 /* AdoptAppsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdoptAppsView.swift; sourceTree = "<group>"; };
+		A4929E62DCB5C5905D36E25D /* AppScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppScanner.swift; sourceTree = "<group>"; };
+		A79D8FF3538443E35E73DFF5 /* CatalogStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogStoreTests.swift; sourceTree = "<group>"; };
+		A979B6DFFCE7FB009A693725 /* OperationHistoryStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationHistoryStoreTests.swift; sourceTree = "<group>"; };
+		B6744E6064B1F57B73835E40 /* DemoModeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoModeTests.swift; sourceTree = "<group>"; };
+		B6B6CF96AC23A418D5AA3FF9 /* CatalogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogStore.swift; sourceTree = "<group>"; };
+		C6393F4F99EB516663595CA7 /* Taproom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Taproom.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1E1DCC529A904B055E11A8F /* OperationHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationHistoryStore.swift; sourceTree = "<group>"; };
+		D6E28D3CE9EE93D51B1E642B /* MenuBarPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPopoverView.swift; sourceTree = "<group>"; };
+		E27BB52E5A67F745ED56F4A9 /* BrewOutputParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewOutputParserTests.swift; sourceTree = "<group>"; };
+		EE2F4F498119E36052E9CC33 /* BrewOutputParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewOutputParser.swift; sourceTree = "<group>"; };
+		F03EAC6303B67676465A35C9 /* MutationJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MutationJob.swift; sourceTree = "<group>"; };
+		FA7FE5391C28C8906AF1064C /* ServicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServicesView.swift; sourceTree = "<group>"; };
+		FBF95B436112058FD6A93FB3 /* DiscoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverView.swift; sourceTree = "<group>"; };
+		FEB5F4FB6BB1652C9C4DECE4 /* AppDistributionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDistributionTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		60EC6BFD0777BF7B6516D1E8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2CEB8A604D5A89633627BA87 /* GRDB in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC32BEA0502EC030E1978B7C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9437239A5DB83DC0935F3A45 /* GRDB in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1EC6B445F91B4A47B1AE5A3A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				561B6BC6EA0BF4D43128BF34 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4477BE60200D927341D76398 = {
+			isa = PBXGroup;
+			children = (
+				1EC6B445F91B4A47B1AE5A3A /* Resources */,
+				7B8771743D1099D5D74F0E19 /* Sources */,
+				AFFC60A6ED3C746F72892456 /* Tests */,
+				BA0E5B3BEEA3DB27FCB9077A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7B8771743D1099D5D74F0E19 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				D1B72F1AEB68ED5D238768BF /* App */,
+				BACCDF2C6B1C66D3F50CAA34 /* Core */,
+				A56E13808440B776912640A1 /* Models */,
+				DF52CA44B7A7091ED3EEEB84 /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A56E13808440B776912640A1 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				76CD11921BD3E52941EBB5BB /* BrewPackage.swift */,
+				48958969B6C6CD174ED019C5 /* BrewService.swift */,
+				3871F7A02C51809240B39677 /* BrewTap.swift */,
+				F03EAC6303B67676465A35C9 /* MutationJob.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AFFC60A6ED3C746F72892456 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				FEB5F4FB6BB1652C9C4DECE4 /* AppDistributionTests.swift */,
+				25B757ED6E3E6C71CF817F72 /* AppScannerTests.swift */,
+				17D2A68FA89CC9C581609DB2 /* AppStateTests.swift */,
+				2FE1C41B9A48776D1F0850E2 /* AskpassHelperTests.swift */,
+				E27BB52E5A67F745ED56F4A9 /* BrewOutputParserTests.swift */,
+				A79D8FF3538443E35E73DFF5 /* CatalogStoreTests.swift */,
+				B6744E6064B1F57B73835E40 /* DemoModeTests.swift */,
+				8664CE96D60A839B612347A5 /* MutationQueueTests.swift */,
+				A979B6DFFCE7FB009A693725 /* OperationHistoryStoreTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		BA0E5B3BEEA3DB27FCB9077A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C6393F4F99EB516663595CA7 /* Taproom.app */,
+				7FD0FD30491DC7C0BD7E3436 /* TaproomTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BACCDF2C6B1C66D3F50CAA34 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				7B438E9E08B82E991F090AEA /* AppDistribution.swift */,
+				A4929E62DCB5C5905D36E25D /* AppScanner.swift */,
+				4F91093FDB82393DD74DE05B /* AskpassHelper.swift */,
+				4AC0578755FCBD4FFB5497C5 /* BrewExecutable.swift */,
+				EE2F4F498119E36052E9CC33 /* BrewOutputParser.swift */,
+				B6B6CF96AC23A418D5AA3FF9 /* CatalogStore.swift */,
+				9D06AB69844B03D583A14D01 /* DemoMode.swift */,
+				13C7A74E448A3E9C4D65012A /* MutationQueue.swift */,
+				D1E1DCC529A904B055E11A8F /* OperationHistoryStore.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		D1B72F1AEB68ED5D238768BF /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3371ADAA6DEC45D82AC8CCEE /* AppState.swift */,
+				5B7D31A06CD44AEE9C5F2F3F /* TaproomApp.swift */,
+				57A64B3BE4F70DEC0C4E1A89 /* Theme.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DF52CA44B7A7091ED3EEEB84 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A2AABF69318F09C098D98B66 /* AdoptAppsView.swift */,
+				807E46FD9D338704BB7C67BB /* BrewfileView.swift */,
+				1F0B183EA9E5C6F583C1E7E4 /* CommandPaletteView.swift */,
+				FBF95B436112058FD6A93FB3 /* DiscoverView.swift */,
+				65EB931C32FD9CB69F747503 /* InstalledPackagesView.swift */,
+				589715F3919C1ABE3AB2DC5A /* LiveLogTextView.swift */,
+				89AD37A32AA49BD32C6090E5 /* MaintenanceView.swift */,
+				6DB0D13EB34848DD1EC59206 /* MainWindowView.swift */,
+				D6E28D3CE9EE93D51B1E642B /* MenuBarPopoverView.swift */,
+				2C9D55ACEAB2EB391A6F1E29 /* OutdatedView.swift */,
+				0E2375CFEEE2E9B9B16D9142 /* PackageInspectorView.swift */,
+				FA7FE5391C28C8906AF1064C /* ServicesView.swift */,
+				09CE370481FDF0E7D8A2BBE7 /* SettingsView.swift */,
+				8308FC5F400E15AF22121C95 /* TapsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		32E3A888D650E34760E16FCC /* Taproom */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 16497A5A5D58F51F660C8E63 /* Build configuration list for PBXNativeTarget "Taproom" */;
+			buildPhases = (
+				AB90B23ADEF0A3982629CA07 /* Sources */,
+				7DE0643CE6A51F1551FCD918 /* Resources */,
+				60EC6BFD0777BF7B6516D1E8 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Taproom;
+			packageProductDependencies = (
+				04CD649C81665EDA8AA6F1B6 /* GRDB */,
+			);
+			productName = Taproom;
+			productReference = C6393F4F99EB516663595CA7 /* Taproom.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E998A854C6A40E8366364B16 /* TaproomTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1BA55A7A1F7ABF9B5B46D851 /* Build configuration list for PBXNativeTarget "TaproomTests" */;
+			buildPhases = (
+				67D30804A6924D4D7F8B2349 /* Sources */,
+				DC32BEA0502EC030E1978B7C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2F41DA35B23ACB3177A69941 /* PBXTargetDependency */,
+			);
+			name = TaproomTests;
+			packageProductDependencies = (
+				AB9D28254DC757CD2D9AA55E /* GRDB */,
+			);
+			productName = TaproomTests;
+			productReference = 7FD0FD30491DC7C0BD7E3436 /* TaproomTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1C070E1419E3D31CB52B2541 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					32E3A888D650E34760E16FCC = {
+						DevelopmentTeam = ZSQUH7GKC5;
+					};
+					E998A854C6A40E8366364B16 = {
+						DevelopmentTeam = ZSQUH7GKC5;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C2EA1D238FC21D688D60107C /* Build configuration list for PBXProject "Taproom" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 4477BE60200D927341D76398;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6034AD54B02832BF9FD046E1 /* XCRemoteSwiftPackageReference "GRDB.swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = BA0E5B3BEEA3DB27FCB9077A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				32E3A888D650E34760E16FCC /* Taproom */,
+				E998A854C6A40E8366364B16 /* TaproomTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7DE0643CE6A51F1551FCD918 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC4495FA6C1362FCC42D37A6 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		67D30804A6924D4D7F8B2349 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				865302D26F664D4719E85998 /* AppDistributionTests.swift in Sources */,
+				A0C061C1229DBE2C0D60AF7C /* AppScannerTests.swift in Sources */,
+				6C65A5B447A84D59C1AE8B6D /* AppStateTests.swift in Sources */,
+				FB48039283B040467F5546FA /* AskpassHelperTests.swift in Sources */,
+				5AAEF8581D859D36AA834C07 /* BrewOutputParserTests.swift in Sources */,
+				7B960112D3D58995E83BD434 /* CatalogStoreTests.swift in Sources */,
+				A694E25353C43478E9CE79CC /* DemoModeTests.swift in Sources */,
+				5A2E5AD87DA7136AE61EAF32 /* MutationQueueTests.swift in Sources */,
+				5922967C79710E0349262914 /* OperationHistoryStoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB90B23ADEF0A3982629CA07 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				642E950200ED2FCC42381C00 /* AdoptAppsView.swift in Sources */,
+				8340A1E36AE4046727129142 /* AppDistribution.swift in Sources */,
+				C556F31C06E802B39E1EE98E /* AppScanner.swift in Sources */,
+				0F102EB546A51C48461977DD /* AppState.swift in Sources */,
+				4F7C583F2AF6D0880D093164 /* AskpassHelper.swift in Sources */,
+				409A6E07934D98893AD77779 /* BrewExecutable.swift in Sources */,
+				E0DCABE41F7A9167F5D62F81 /* BrewOutputParser.swift in Sources */,
+				7DC149915BAB8A934908EF71 /* BrewPackage.swift in Sources */,
+				9D30D44B464E3B82F51ABBC2 /* BrewService.swift in Sources */,
+				F9632C5E1CE080AE03CBC1D3 /* BrewTap.swift in Sources */,
+				6A54BBDC90D1FCFEA1D202C8 /* BrewfileView.swift in Sources */,
+				D4FB7765FA0C71DD7E216006 /* CatalogStore.swift in Sources */,
+				5B94018458DF8F7E07DB6270 /* CommandPaletteView.swift in Sources */,
+				20B521F2DF6D871ED31B8823 /* DemoMode.swift in Sources */,
+				EBD7EE450E37236DF388B173 /* DiscoverView.swift in Sources */,
+				AEDBA45CF5B22F310E6B9C76 /* InstalledPackagesView.swift in Sources */,
+				0BE69C53365856CD29D02032 /* LiveLogTextView.swift in Sources */,
+				EE27F499030978F31E2814F3 /* MainWindowView.swift in Sources */,
+				5979C548DE771A83AF4AE510 /* MaintenanceView.swift in Sources */,
+				2B951E9D582DCC15A2ED9DB6 /* MenuBarPopoverView.swift in Sources */,
+				736D30638071C00588ADEB2F /* MutationJob.swift in Sources */,
+				7977D9230B196DC303B52268 /* MutationQueue.swift in Sources */,
+				1A027D5DC3872EFFA7C83150 /* OperationHistoryStore.swift in Sources */,
+				1359EDD202C11B8D7098626D /* OutdatedView.swift in Sources */,
+				CE9E9CFEC8888D2B095544DA /* PackageInspectorView.swift in Sources */,
+				FF826EE751D6B5E71B448A90 /* ServicesView.swift in Sources */,
+				786AA5BD6254FC0D722A6654 /* SettingsView.swift in Sources */,
+				64BD3C91B48A0B78F9003ED0 /* TaproomApp.swift in Sources */,
+				3EA9B106503FDE9A9DE4AC73 /* TapsView.swift in Sources */,
+				53C9E2449AC0103CDF66090A /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2F41DA35B23ACB3177A69941 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 32E3A888D650E34760E16FCC /* Taproom */;
+			targetProxy = E7B1D7E44CE0E75AB054188A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0B921546BD11C8DE818883B1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = ZSQUH7GKC5;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.taproom.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Taproom.app/Contents/MacOS/Taproom";
+			};
+			name = Release;
+		};
+		11DF6E33EBDF8629FE7EC852 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		3CCB5245F70F0F873C8B0CAA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Resources/Taproom.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = ZSQUH7GKC5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.taproom.app;
+				PRODUCT_NAME = Taproom;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		67C158B55F04FB8C1730C05D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = ZSQUH7GKC5;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.taproom.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Taproom.app/Contents/MacOS/Taproom";
+			};
+			name = Debug;
+		};
+		7DED7AA461FAE425C85E5DB0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Resources/Taproom.entitlements;
+				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = ZSQUH7GKC5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.2.0;
+				OTHER_CODE_SIGN_FLAGS = "--timestamp";
+				PRODUCT_BUNDLE_IDENTIFIER = dev.taproom.app;
+				PRODUCT_NAME = Taproom;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		B890B949D6750DD2523B66FF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		16497A5A5D58F51F660C8E63 /* Build configuration list for PBXNativeTarget "Taproom" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3CCB5245F70F0F873C8B0CAA /* Debug */,
+				7DED7AA461FAE425C85E5DB0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1BA55A7A1F7ABF9B5B46D851 /* Build configuration list for PBXNativeTarget "TaproomTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				67C158B55F04FB8C1730C05D /* Debug */,
+				0B921546BD11C8DE818883B1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C2EA1D238FC21D688D60107C /* Build configuration list for PBXProject "Taproom" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B890B949D6750DD2523B66FF /* Debug */,
+				11DF6E33EBDF8629FE7EC852 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		6034AD54B02832BF9FD046E1 /* XCRemoteSwiftPackageReference "GRDB.swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/groue/GRDB.swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		04CD649C81665EDA8AA6F1B6 /* GRDB */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6034AD54B02832BF9FD046E1 /* XCRemoteSwiftPackageReference "GRDB.swift" */;
+			productName = GRDB;
+		};
+		AB9D28254DC757CD2D9AA55E /* GRDB */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6034AD54B02832BF9FD046E1 /* XCRemoteSwiftPackageReference "GRDB.swift" */;
+			productName = GRDB;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 1C070E1419E3D31CB52B2541 /* Project object */;
+}

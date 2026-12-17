@@ -4,5 +4,4 @@
 xcuserdata/
 *.xcworkspace/xcuserdata/
 DerivedData/
-*.xcodeproj
 design/renders/*.tmp.png
